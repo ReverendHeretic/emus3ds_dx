@@ -10,21 +10,39 @@ static char    fileBuffer[4096];
 //----------------------------------------------------------------------
 // Opens a config .cfg file.
 //----------------------------------------------------------------------
+#include <sys/stat.h>
+
+#ifndef APP_DATA_DIR
+#define APP_DATA_DIR "sdmc:/3ds/virtuanes_dx"
+#endif
+
 bool config3dsOpenFile(const char *filename, bool fileWriteMode)
 {
     if (!fp)
     {
+        char resolvedPath[512];
+        const char *targetPath = filename;
+
+        if (filename && filename[0] == '.' && filename[1] == '/')
+        {
+            mkdir("sdmc:/3ds", 0777);
+            mkdir(APP_DATA_DIR, 0777);
+            snprintf(resolvedPath, sizeof(resolvedPath), "%s/%s", APP_DATA_DIR, filename + 2);
+            targetPath = resolvedPath;
+        }
+
         WriteMode = fileWriteMode;
         fileBuffer[0] = 0;
         if (fileWriteMode)
-            fp = fopen(filename, "w+");
+            fp = fopen(targetPath, "w+");
         else
-            fp = fopen(filename, "r");
+            fp = fopen(targetPath, "r");
         if (fp)
             return true;
         else
             return false;
     }
+    return false;
 }
 
 
@@ -155,4 +173,7 @@ void config3dsReadWriteString(char *writeFormat, char *readFormat, char *value)
         }
     }
 }
+
+
+
 
