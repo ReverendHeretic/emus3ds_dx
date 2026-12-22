@@ -57,4 +57,4 @@ Being fully upfront, I heavily relied on vibe coding and AI assistance(particula
 
 ### Credit for the base 3DS emulators
 
-Emus 3DS DX is a modified fork of Emus 3DS by bubble2k16. Given the stipulations under his GPL-3.0 license, I am obliged to license this project under the GNU General Public License, or GPL-3.0. You can find the Github repository for base Emus 3DS at https://github.com/bubble2k16/emus3ds, and you can find the modified source code of the game at https://github.com/ReverendHeretic/emus3ds_dx. 
+Emus 3DS DX is a modified fork of Emus 3DS by bubble2k16. Given the stipulations under his GPL-2.0 license, I am obliged to license this project under the GNU General Public License, or GPL-2.0. You can find the Github repository for base Emus 3DS at https://github.com/bubble2k16/emus3ds, and you can find the modified source code of the game at https://github.com/ReverendHeretic/emus3ds_dx. 
