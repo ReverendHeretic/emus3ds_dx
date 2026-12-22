@@ -52,6 +52,16 @@ void clearTopScreenWithLogo()
 	unsigned width, height;
 
     int error = lodepng_decode32_file(&image, &width, &height, impl3dsTitleImage);
+    if (error && impl3dsTitleImage[0] == '.' && impl3dsTitleImage[1] == '/')
+    {
+        char fullTitlePath[512];
+#ifdef APP_DATA_DIR
+        snprintf(fullTitlePath, sizeof(fullTitlePath), "%s/%s", APP_DATA_DIR, impl3dsTitleImage + 2);
+#else
+        snprintf(fullTitlePath, sizeof(fullTitlePath), "sdmc:/3ds/virtuanes_dx/%s", impl3dsTitleImage + 2);
+#endif
+        error = lodepng_decode32_file(&image, &width, &height, fullTitlePath);
+    }
 
     if (!error && width == 400 && height == 240)
     {
@@ -1046,3 +1056,4 @@ quit:
     printf ("Exiting...\n");
 	exit(0);
 }
+
