@@ -1,16 +1,16 @@
 BasicInfo:
-  Title                  : "VirtuaNES for 3DS"
+  Title                  : "VirtuaNES DX"
   CompanyCode            : "00"
   ProductCode            : "CTR-P-VNES"
   ContentType            : Application
-  Logo                  : Nintendo # Nintendo / Licensed / Distributed / iQue / iQueForSystem
+  Logo                  : Homebrew
  
 RomFs:
   # Specifies the root path of the file system to include in the ROM.
   RootPath                : "romfs"
  
 TitleInfo:
-  UniqueId                : 0x384a
+  UniqueId                : 0xf384a
   Category                : Application
  
 CardInfo:
@@ -220,3 +220,4 @@ SystemControlInfo:
     socket: 0x0004013000002e02L
     spi: 0x0004013000002302L
     ssl: 0x0004013000002f02L
+
