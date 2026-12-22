@@ -8,8 +8,10 @@
 #include <unistd.h>
 #include <string.h>
 #include <stdio.h>
+#include <ctype.h>
 #include <3ds.h>
 #include <dirent.h>
+#include <sys/stat.h>
 
 
 #include "3dstypes.h"
@@ -117,7 +119,12 @@ void _makepath (char *path, const char *, const char *dir, const char *fname, co
 void file3dsInitialize(void)
 {
     getcwd(currentDir, _MAX_PATH);
+    if (strcmp(currentDir, "/") == 0 || currentDir[0] == 0)
+    {
+        strcpy(currentDir, "sdmc:/");
+    }
 }
+
 
 
 //----------------------------------------------------------------------
@@ -248,7 +255,7 @@ std::vector<std::string> file3dsGetFiles(char *extensions, int maxFiles)
     struct dirent* dir;
     DIR* d = opendir(currentDir);
 
-    if (strlen(currentDir) > 1)
+    if (strlen(currentDir) > 1 && strcmp(currentDir, "sdmc:/") != 0)    
     {
         // Insert the parent directory.
         snprintf(buffer, _MAX_PATH, "\x01 ..");   
@@ -285,3 +292,5 @@ std::vector<std::string> file3dsGetFiles(char *extensions, int maxFiles)
 
     return files;
 }
+
+
