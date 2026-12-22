@@ -27,12 +27,12 @@ include $(DEVKITARM)/3ds_rules
 #     - icon.png
 #     - <libctru folder>/default_icon.png
 #---------------------------------------------------------------------------------
-APP_TITLE	:=	PicoDrive for 3DS
+APP_TITLE	:=	PicoDrive DX for 3DS
 APP_DESCRIPTION	:=	Genesis emulator for your old 3DS / 2DS.
 APP_AUTHOR	:=	bubble2k16
 ASSETS		:=	src/cores/picodrive/assets
 ICON		:=	$(ASSETS)/icon.png
-TARGET		:=	picodrive_3ds
+TARGET		:=	picodrive_3ds_dx
 BUILD		:=	build
 SOURCES		:=	src
 DATA		:=	data
@@ -58,14 +58,14 @@ CFLAGS	:=	-g -w -O3 -mword-relocations -finline-limit=20000 \
 			-fno-rtti -fomit-frame-pointer -ffunction-sections -fpermissive \
 			$(ARCH)
 
-CFLAGS	+=	$(INCLUDE) -DARM11 -D_3DS -D__GNUC__ -DUSE_FILE32API -DLIBCTRU_1_0_0 -DLSB_FIRST -DARM_ARCH
+CFLAGS	+=	$(INCLUDE) -I$(CTRULIB)/include -DARM11 -D_3DS -D__GNUC__ -DUSE_FILE32API -DLIBCTRU_1_0_0 -DLSB_FIRST -DARM_ARCH -DAPP_DATA_DIR='"sdmc:/3ds/picodrive_dx"'
 
 CXXFLAGS	:= $(CFLAGS)  -fno-exceptions -std=gnu++11
 
 ASFLAGS	:=	-g $(ARCH)
 LDFLAGS	=	-specs=3dsx.specs -g $(ARCH) -Wl,-Map,$(notdir $*.map)
 
-LIBS	:= -lcitro3d -lctru -lm
+LIBS	:= -lctru -lm
 
 #---------------------------------------------------------------------------------
 # list of directories containing libraries, this must be the top level containing
@@ -97,7 +97,7 @@ SFILES		:=	$(foreach file,$(notdir $(wildcard src/cores/picodrive/*.s)),					cor
 				$(foreach file,$(notdir $(wildcard src/cores/picodrive/cpu/drc/*.s)),			cores/picodrive/cpu/drc/$(file)) \
 				$(foreach file,$(notdir $(wildcard src/cores/picodrive/pico/*.s)),				cores/picodrive/pico/$(file)) \
 				$(foreach file,$(notdir $(wildcard src/cores/picodrive/pico/32x/*.s)),			cores/picodrive/pico/32x/$(file)) \
-				$(foreach file,$(notdir $(wildcard src/cores/picodrive/pico/carthw/svp/*.s)),	cores/picodrive/pico/carthw/svp/$(file)) \
+				cores/picodrive/pico/carthw/svp/stub_arm.S \
 				$(foreach file,$(notdir $(wildcard src/cores/picodrive/pico/cd/*.s)),			cores/picodrive/pico/cd/$(file)) \
 				$(foreach file,$(notdir $(wildcard src/cores/picodrive/pico/sound/*.s)),		cores/picodrive/pico/sound/$(file)) \
 				$(foreach file,$(notdir $(wildcard src/cores/picodrive/platform/common/*.s)),	cores/picodrive/platform/common/$(file)) \
@@ -149,7 +149,7 @@ export OFILES	:=	$(addsuffix .o,$(BINFILES)) \
 			$(SHLISTFILES:.shlist=.shbin.o) \
 			$(CPPFILES:.cpp=.o) \
 			$(CFILES:.c=.o) \
-			$(SFILES:.s=.o)
+			$(addsuffix .o,$(basename $(SFILES)))
 
 export INCLUDE	:=	$(foreach dir,$(INCLUDES),-I$(CURDIR)/$(dir)) \
 			$(foreach dir,$(LIBDIRS),-I$(dir)/include) \
@@ -200,7 +200,7 @@ endif
 ifeq ($(findstring CYGWIN_NT, $(UNAME_S)),CYGWIN_NT)
 	MAKEROM := ./makerom/windows_x86_64/makerom.exe
 endif
-ifeq ($(findstring MINGW32_NT, $(UNAME_S)), MINGW32_NT)
+ifneq (,$(filter MINGW% MSYS%,$(UNAME_S)))
 	MAKEROM := ./makerom/windows_x86_64/makerom.exe
 endif
 #---------------------------------------------------------------------------------
@@ -312,3 +312,4 @@ endef
 #---------------------------------------------------------------------------------------
 endif
 #---------------------------------------------------------------------------------------
+
